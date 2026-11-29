@@ -239,7 +239,7 @@ export function Vinyl3D() {
 
         {/* ================= STEREOSCOPIC 3D FLOATING TYPOGRAPHY ================= */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-30"
+          className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-30 -mt-10 md:mt-0"
           style={{
             transform: "rotate(-6deg)",
             transformStyle: "preserve-3d",

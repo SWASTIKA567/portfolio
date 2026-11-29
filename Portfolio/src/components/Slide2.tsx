@@ -67,10 +67,6 @@ export function Slide2() {
           </Tilt3D>
         </div>
 
-        <div className="font-script text-[4.5rem] leading-none text-neutral-900 mb-6">
-          {ABOUT.hello}
-        </div>
-
         <ScrollReveal animation="3d-rise" className="w-full">
           <div className="w-full">
             <h2 className="script text-6xl md:text-8xl leading-none text-neutral-900 mb-4">

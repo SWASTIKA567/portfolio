@@ -327,10 +327,10 @@ export function BioTraceShowcaseModal({
                   </p>
                 </div>
 
-                {/* Right Dual Premium Smartphone Mockups */}
-                <div className="lg:col-span-7 flex items-center justify-center relative min-h-[540px]">
-                  {/* Back Left Phone (Tilted Left) */}
-                  <div className="absolute left-0 sm:left-4 top-8 z-10 transition-transform hover:scale-105 duration-300">
+                {/* Right Smartphone Mockups - Single phone on mobile, dual phones on desktop */}
+                <div className="lg:col-span-7 flex items-center justify-center relative min-h-[460px] md:min-h-[540px]">
+                  {/* Back Left Phone (Tilted Left) - Desktop only */}
+                  <div className="hidden md:block absolute left-0 sm:left-4 top-8 z-10 transition-transform hover:scale-105 duration-300">
                     <PremiumPhoneFrame
                       imageSrc="/screenshots/biotrace/biotrace-results.png"
                       alt="Researcher Workspace"
@@ -342,8 +342,8 @@ export function BioTraceShowcaseModal({
                     />
                   </div>
 
-                  {/* Front Right Phone (Tilted Right, In Focus) */}
-                  <div className="relative z-20 translate-x-12 sm:translate-x-16 transition-transform hover:scale-105 duration-300">
+                  {/* Front Right Phone (Tilted Right, In Focus) - Centered on Mobile */}
+                  <div className="relative z-20 translate-x-0 md:translate-x-16 transition-transform hover:scale-105 duration-300">
                     <PremiumPhoneFrame
                       imageSrc="/screenshots/biotrace/biotrace-results.png"
                       alt="eDNA Species Portal Details"
