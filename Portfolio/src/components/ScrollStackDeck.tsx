@@ -144,7 +144,7 @@ export function ScrollStackDeck({ onSelectProject }: ScrollStackDeckProps) {
         </div>
 
         {/* ── Center Stage: Stacked Cards Container ── */}
-        <div className="relative z-20 w-full max-w-[1080px] mx-auto h-[540px] md:h-[490px] my-auto">
+        <div className="relative z-20 w-full max-w-[1080px] mx-auto h-[510px] sm:h-[530px] md:h-[490px] my-auto">
           {/* Card 0 (BioTrace) */}
           <MinimalStackCard
             project={SHOWCASE_PROJECTS[0]}

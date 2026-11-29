@@ -238,52 +238,54 @@ export function Vinyl3D() {
         </div>
 
         {/* ================= STEREOSCOPIC 3D FLOATING TYPOGRAPHY ================= */}
-
-        {/* "This is" — Depth: translateZ(55px) */}
         <div
-          className="absolute z-20 pointer-events-none select-none transition-transform duration-200"
+          className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-30"
           style={{
-            top: "40%",
-            left: "35%",
-            transform: "translateX(-50%) rotate(-6deg) translateZ(55px)",
+            transform: "rotate(-6deg)",
             transformStyle: "preserve-3d",
             willChange: "transform",
           }}
         >
-          <h2
-            className="text-neutral-900 leading-none font-this-is drop-shadow-sm"
+          {/* "This is" — Depth: translateZ(55px) */}
+          <div
+            className="transition-transform duration-200 -mb-3 sm:-mb-6 md:-mb-8"
             style={{
-              fontSize: "clamp(25px, 5vw, 50px)",
-              whiteSpace: "nowrap",
-              textShadow: "0 4px 12px rgba(0,0,0,0.06)",
+              transform: "translateZ(55px)",
+              transformStyle: "preserve-3d",
             }}
           >
-            This is
-          </h2>
-        </div>
+            <h2
+              className="text-neutral-900 leading-none font-this-is drop-shadow-sm text-center"
+              style={{
+                fontSize: "clamp(24px, 4.5vw, 48px)",
+                whiteSpace: "nowrap",
+                textShadow: "0 4px 12px rgba(0,0,0,0.06)",
+              }}
+            >
+              This is
+            </h2>
+          </div>
 
-        {/* "Swastika" — Depth: translateZ(95px) for dramatic popout */}
-        <div
-          className="absolute z-30 pointer-events-none select-none transition-transform duration-200"
-          style={{
-            top: "30%",
-            left: "50%",
-            transform: "translateX(-50%) rotate(-6deg) translateZ(95px)",
-            transformStyle: "preserve-3d",
-            willChange: "transform",
-          }}
-        >
-          <h2
-            className="text-neutral-900 leading-none font-signature"
+          {/* "Swastika" — Depth: translateZ(95px) for dramatic popout */}
+          <div
+            className="transition-transform duration-200"
             style={{
-              fontSize: "clamp(120px, 26vw, 270px)",
-              whiteSpace: "nowrap",
-              filter: "drop-shadow(0 14px 20px rgba(212,86,154,0.18))",
-              textShadow: "0 6px 24px rgba(236,72,153,0.15)",
+              transform: "translateZ(95px)",
+              transformStyle: "preserve-3d",
             }}
           >
-            Swastika
-          </h2>
+            <h2
+              className="text-neutral-900 leading-none font-signature text-center"
+              style={{
+                fontSize: "clamp(110px, 24vw, 260px)",
+                whiteSpace: "nowrap",
+                filter: "drop-shadow(0 14px 20px rgba(212,86,154,0.18))",
+                textShadow: "0 6px 24px rgba(236,72,153,0.15)",
+              }}
+            >
+              Swastika
+            </h2>
+          </div>
         </div>
 
         

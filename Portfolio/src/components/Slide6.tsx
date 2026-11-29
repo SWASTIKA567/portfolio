@@ -20,6 +20,7 @@ export function Slide6() {
   const [copied, setCopied] = useState<string | null>(null);
   const [form, setForm] = useState({ name: "", email: "", msg: "" });
   const [sent, setSent] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
 
   const blob1Ref = useRef<HTMLDivElement>(null);
   const blob2Ref = useRef<HTMLDivElement>(null);
@@ -90,6 +91,7 @@ export function Slide6() {
     );
     window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`;
     setSent(true);
+    setShowOptions(true);
     setTimeout(() => setSent(false), 3000);
   };
 
@@ -238,7 +240,20 @@ export function Slide6() {
                       />
                     </div>
 
-                    
+                    <div>
+                      <label className="text-[11px] font-bold uppercase tracking-wider text-pink-600 block mb-1.5">
+                        Your Email
+                      </label>
+                      <input
+                        type="email"
+                        maxLength={120}
+                        value={form.email}
+                        onChange={(e) => setForm({ ...form, email: e.target.value })}
+                        placeholder="e.g. name@example.com"
+                        className="w-full bg-neutral-50/70 border border-neutral-200/80 focus:border-pink-400 rounded-xl px-4 py-3 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-all duration-200 focus:bg-white focus:ring-3 focus:ring-pink-400/15"
+                        required
+                      />
+                    </div>
 
                     <div>
                       <label className="text-[11px] font-bold uppercase tracking-wider text-pink-600 block mb-1.5">
@@ -265,8 +280,52 @@ export function Slide6() {
                     className="w-full mt-2 bg-neutral-900 hover:bg-black text-white font-bold py-3.5 px-6 rounded-full text-sm shadow-[0_10px_25px_-5px_rgba(236,72,153,0.35)] hover:shadow-[0_15px_30px_-5px_rgba(236,72,153,0.5)] border border-pink-500/40 hover:border-pink-400 hover:scale-[1.01] active:scale-[0.98] transition-all duration-250 cursor-pointer flex items-center justify-center gap-2.5"
                   >
                     <Send className="w-4 h-4 text-pink-400" />
-                    <span>{sent ? "Opening Mail Client ✓" : "Send Note"}</span>
+                    <span>{sent ? "Opening Mail App ✓" : "Send Note"}</span>
                   </button>
+
+                  {showOptions && (
+                    <div className="mt-2 p-3.5 rounded-2xl bg-pink-50/90 border border-pink-200/80 text-xs text-neutral-700 animate-in fade-in duration-300">
+                      <p className="font-semibold text-neutral-900 mb-2 flex items-center gap-1.5">
+                        <Check className="w-4 h-4 text-emerald-600" />
+                        Default mail app triggered! Or open directly in Gmail:
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <a
+                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                            CONTACT.email
+                          )}&su=${encodeURIComponent(
+                            `Portfolio Inquiry from ${form.name}${form.email ? ` (${form.email})` : ""}`
+                          )}&body=${encodeURIComponent(
+                            `Hi Swastika,\n\n${form.msg}\n\nFrom: ${form.name}${form.email ? ` <${form.email}>` : ""}`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-pink-600 border border-pink-200 font-semibold hover:bg-pink-50 transition-colors shadow-xs"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-pink-500" />
+                          Open in Gmail Web
+                        </a>
+                        <button
+                          type="button"
+                          onClick={(e) =>
+                            copy(
+                              e,
+                              "message",
+                              `To: ${CONTACT.email}\nFrom: ${form.name} (${form.email})\nMessage:\n${form.msg}`
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-neutral-700 border border-neutral-200 font-semibold hover:bg-neutral-50 transition-colors shadow-xs cursor-pointer"
+                        >
+                          {copied === "message" ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                          {copied === "message" ? "Copied!" : "Copy Full Message"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </form>
               </Tilt3D>
             </ScrollReveal>

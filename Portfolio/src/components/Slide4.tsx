@@ -174,13 +174,13 @@ export function Slide4() {
                       </div>
 
                       {/* Tech Stack Logo Cards (without visible name, official logo + hover tooltip) */}
-                      <div className="flex flex-wrap gap-3">
+                      <div className="flex flex-wrap gap-2.5 sm:gap-3">
                         {items.map((item) => (
                           <div
                             key={item}
                             title={item}
                             aria-label={item}
-                            className="group relative w-12 h-12 md:w-13 md:h-13 bg-white hover:bg-gradient-to-br hover:from-white hover:to-pink-50/70 border border-neutral-200/90 hover:border-pink-300 rounded-2xl flex items-center justify-center p-2.5 shadow-xs hover:shadow-lg hover:shadow-pink-400/20 hover:-translate-y-1.5 hover:scale-110 active:scale-95 transition-all duration-250 cursor-pointer select-none"
+                            className="group relative w-11 h-11 sm:w-12 sm:h-12 md:w-13 md:h-13 bg-white hover:bg-gradient-to-br hover:from-white hover:to-pink-50/70 border border-neutral-200/90 hover:border-pink-300 rounded-xl sm:rounded-2xl flex items-center justify-center p-2 sm:p-2.5 shadow-xs hover:shadow-lg hover:shadow-pink-400/20 hover:-translate-y-1.5 hover:scale-110 active:scale-95 transition-all duration-250 cursor-pointer select-none flex-shrink-0"
                             style={{
                               transform: "translateZ(10px)",
                             }}
