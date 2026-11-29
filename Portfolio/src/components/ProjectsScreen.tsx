@@ -6,15 +6,14 @@ type Props = {
   onClose: () => void;
 };
 
-// 7 Phone Screens list (User can add/change images later)
+// 6 Phone Screens list (User can add/change images later)
 const PHONE_SCREENS = [
   { id: 1, image: "/screenshots/kechi/kechi-home.png", alt: "Kechi Home" },
   { id: 2, image: "/screenshots/circle/circle-attendance.png", alt: "Circle Attendance" },
   { id: 3, image: "/screenshots/kechi/kechi-detail.png", alt: "Kechi Detail" },
   { id: 4, image: "/screenshots/circle/circle-home.png", alt: "Circle Home" },
-  { id: 5, image: "/screenshots/graph-1.jpeg", alt: "GraphGuard Threat Scan" },
-  { id: 6, image: "/screenshots/circle/circle-notes.png", alt: "Circle Notes" },
-  { id: 7, image: "/screenshots/kechi/kechi-cart.png", alt: "Kechi Cart" },
+  { id: 5, image: "/screenshots/circle/circle-notes.png", alt: "Circle Notes" },
+  { id: 6, image: "/screenshots/kechi/kechi-cart.png", alt: "Kechi Cart" },
 ];
 
 export function ProjectsScreen({ isOpen, onClose }: Props) {

@@ -20,7 +20,7 @@ export function ScrollStackDeck({ onSelectProject }: ScrollStackDeckProps) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(900);
 
-  const total = SHOWCASE_PROJECTS.length; // 4 projects
+  const total = SHOWCASE_PROJECTS.length; // 3 projects
 
   // Track viewport height
   useEffect(() => {
@@ -66,54 +66,44 @@ export function ScrollStackDeck({ onSelectProject }: ScrollStackDeckProps) {
   }, []);
 
   /**
-   * Scroll Progress Phases for 4 Cards (0.00 to 1.00):
-   * Phase 1: Card 0 resting.
-   * Phase 2 (0.10 - 0.35): Card 1 (Circle) slides up and settles on Card 0.
-   * Phase 3 (0.40 - 0.65): Card 2 (Kechi) slides up and settles on Card 1.
-   * Phase 4 (0.70 - 0.95): Card 3 (GraphGuard) slides up and settles on Card 2.
+   * Scroll Progress Phases for 3 Cards (0.00 to 1.00):
+   * Phase 1 (0.00 - 0.15): Card 0 resting.
+   * Phase 2 (0.15 - 0.50): Card 1 (Circle) slides up and settles on Card 0.
+   * Phase 3 (0.50 - 0.88): Card 2 (Kechi) slides up and settles on Card 1.
    */
 
-  // Transition 1 (Card 1 Circle onto Card 0 BioTrace): 0.10 -> 0.35
-  const t1 = smoothStep((scrollProgress - 0.10) / 0.25);
+  // Transition 1 (Card 1 Circle onto Card 0 BioTrace): 0.15 -> 0.50
+  const t1 = smoothStep((scrollProgress - 0.15) / 0.35);
 
-  // Transition 2 (Card 2 Kechi onto Card 1 Circle): 0.40 -> 0.65
-  const t2 = smoothStep((scrollProgress - 0.40) / 0.25);
-
-  // Transition 3 (Card 3 GraphGuard onto Card 2 Kechi): 0.70 -> 0.95
-  const t3 = smoothStep((scrollProgress - 0.70) / 0.25);
+  // Transition 2 (Card 2 Kechi onto Card 1 Circle): 0.50 -> 0.88
+  const t2 = smoothStep((scrollProgress - 0.50) / 0.38);
 
   // Card 0 (BioTrace)
-  const card0TranslateY = -16 * t1 - 16 * t2 - 16 * t3;
-  const card0Scale = 1 - 0.04 * t1 - 0.04 * t2 - 0.04 * t3;
-  const card0Opacity = 1 - 0.12 * t1 - 0.12 * t2 - 0.12 * t3;
+  const card0TranslateY = -16 * t1 - 16 * t2;
+  const card0Scale = 1 - 0.04 * t1 - 0.04 * t2;
+  const card0Opacity = 1 - 0.12 * t1 - 0.12 * t2;
 
   // Card 1 (Circle)
   const card1SlideIn = (1 - t1) * (viewportHeight * 0.95);
-  const card1TranslateY = card1SlideIn - 16 * t2 - 16 * t3;
-  const card1Scale = 1 - 0.04 * t2 - 0.04 * t3;
-  const card1Opacity = t1 < 0.02 ? 0 : 1 - 0.12 * t2 - 0.12 * t3;
+  const card1TranslateY = card1SlideIn - 16 * t2;
+  const card1Scale = 1 - 0.04 * t2;
+  const card1Opacity = t1 < 0.02 ? 0 : 1 - 0.12 * t2;
 
   // Card 2 (Kechi)
   const card2SlideIn = (1 - t2) * (viewportHeight * 0.95);
-  const card2TranslateY = card2SlideIn - 16 * t3;
-  const card2Scale = 1 - 0.04 * t3;
-  const card2Opacity = t2 < 0.02 ? 0 : 1 - 0.12 * t3;
-
-  // Card 3 (GraphGuard)
-  const card3SlideIn = (1 - t3) * (viewportHeight * 0.95);
-  const card3TranslateY = card3SlideIn;
-  const card3Scale = 1;
-  const card3Opacity = t3 < 0.02 ? 0 : 1;
+  const card2TranslateY = card2SlideIn;
+  const card2Scale = 1;
+  const card2Opacity = t2 < 0.02 ? 0 : 1;
 
   // Determine active top card index
-  const activeIndex = t3 >= 0.5 ? 3 : t2 >= 0.5 ? 2 : t1 >= 0.5 ? 1 : 0;
+  const activeIndex = t2 >= 0.5 ? 2 : t1 >= 0.5 ? 1 : 0;
 
   return (
     <div
       ref={containerRef}
-      // 400vh provides a comfortable, smooth scroll distance for 4 stacked projects
+      // 300vh provides a comfortable, smooth scroll distance for 3 stacked projects
       className="relative w-full"
-      style={{ height: "400vh" }}
+      style={{ height: "300vh" }}
     >
       {/* ── Sticky Viewport (100vh pinned) ── */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-8 px-4 sm:px-8 md:px-14 overflow-hidden bg-[#FAF7F9]">
@@ -192,19 +182,6 @@ export function ScrollStackDeck({ onSelectProject }: ScrollStackDeckProps) {
             zIndex={30}
             isTop={activeIndex === 2}
             onClick={() => onSelectProject?.(SHOWCASE_PROJECTS[2])}
-          />
-
-          {/* Card 3 (GraphGuard) */}
-          <MinimalStackCard
-            project={SHOWCASE_PROJECTS[3]}
-            index={3}
-            total={total}
-            translateY={card3TranslateY}
-            scale={card3Scale}
-            opacity={card3Opacity}
-            zIndex={40}
-            isTop={activeIndex === 3}
-            onClick={() => onSelectProject?.(SHOWCASE_PROJECTS[3])}
           />
         </div>
 

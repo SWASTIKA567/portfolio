@@ -2,6 +2,7 @@ import { SKILLS } from "@/data/portfolio";
 import { Briefcase, Calendar, MapPin, Code, Layers, Server, Wrench, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Tilt3D } from "@/components/Tilt3D";
+import { TechLogo } from "@/components/TechLogos";
 
 export function Slide4() {
   const experiences = [
@@ -172,18 +173,29 @@ export function Slide4() {
                         </p>
                       </div>
 
-                      {/* 3D Pop Tech Chips */}
-                      <div className="flex flex-wrap gap-2.5">
+                      {/* Tech Stack Logo Cards (without visible name, official logo + hover tooltip) */}
+                      <div className="flex flex-wrap gap-3">
                         {items.map((item) => (
-                          <span
+                          <div
                             key={item}
-                            className="bg-white hover:bg-gradient-to-r hover:from-pink-50 hover:to-pink-100 text-neutral-700 hover:text-pink-700 border border-neutral-200/80 hover:border-pink-300 px-3.5 py-1.5 rounded-xl text-xs font-semibold shadow-xs hover:shadow-md hover:shadow-pink-300/40 hover:-translate-y-1 hover:scale-108 active:scale-95 transition-all duration-250 cursor-default inline-block select-none"
+                            title={item}
+                            aria-label={item}
+                            className="group relative w-12 h-12 md:w-13 md:h-13 bg-white hover:bg-gradient-to-br hover:from-white hover:to-pink-50/70 border border-neutral-200/90 hover:border-pink-300 rounded-2xl flex items-center justify-center p-2.5 shadow-xs hover:shadow-lg hover:shadow-pink-400/20 hover:-translate-y-1.5 hover:scale-110 active:scale-95 transition-all duration-250 cursor-pointer select-none"
                             style={{
                               transform: "translateZ(10px)",
                             }}
                           >
-                            {item}
-                          </span>
+                            <TechLogo
+                              name={item}
+                              className="w-full h-full object-contain transition-transform duration-250 group-hover:scale-110 drop-shadow-xs"
+                            />
+
+                            {/* Floating hover tooltip showing the technology name */}
+                            <div className="absolute -top-9 left-1/2 -translate-x-1/2 bg-neutral-900 text-white text-[11px] font-semibold tracking-wide px-2.5 py-1 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap z-30 transform -translate-y-1 group-hover:translate-y-0">
+                              {item}
+                              <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-neutral-900" />
+                            </div>
+                          </div>
                         ))}
                       </div>
                     </div>

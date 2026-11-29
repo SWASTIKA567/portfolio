@@ -52,14 +52,6 @@ export const PROJECTS: Project[] = [
     ] as string[],
   },
   {
-    name: "GraphGuard",
-    desc: "GitHub repo vulnerability scanner with FCM push notifications.",
-    tech: "Flutter · TigerGraph · GetX",
-    highlight: "Top 5 — Devcation Delhi 2026",
-    color: "#1a1a2e",
-    screenshots: ["/screenshots/graph-1.jpeg", "/screenshots/graph-2.jpeg", "/screenshots/graph-3.jpeg"] as string[],
-  },
-  {
     name: "GameZone",
     desc: "A fun gaming companion app.",
     tech: "Flutter · Firebase",
@@ -70,9 +62,9 @@ export const PROJECTS: Project[] = [
 ];
 
 export const SKILLS = {
-  Languages: ["Dart", "Java", "Kotlin", "JavaScript"],
+  Languages: ["Dart", "Java", "Kotlin", "JavaScript", "TypeScript"],
   Frameworks: ["Flutter", "React Native", "Android SDK"],
-  Backend: ["Firebase", "Node.js", "REST APIs"],
+  Backend: ["Firebase", "Node.js", "MongoDB", "REST APIs"],
   Tools: ["Git", "GitHub", "Figma", "VS Code", "Android Studio"],
 };
 
