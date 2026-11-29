@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "npm --prefix Portfolio install",
+  "installCommand": "npm --prefix Portfolio install --legacy-peer-deps",
   "buildCommand": "npm --prefix Portfolio run build && node -e \"const fs=require('fs'); fs.cpSync('Portfolio/dist', 'dist', {recursive: true})\"",
   "outputDirectory": "dist",
   "rewrites": [
