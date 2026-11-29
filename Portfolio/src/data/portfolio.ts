@@ -101,7 +101,7 @@ export const ACHIEVEMENTS = [
 
 export const CONTACT = {
   email: "swastikasingh1055@gmail.com",
-  linkedin: "linkedin.com/in/swastika",
+  linkedin: "linkedin.com/in/swastika-singh-43b52833a",
   github: "github.com/swastika567",
   closing:
     "Passionate about creating intuitive and impactful mobile applications that solve real-world problems.",
