@@ -1,4 +1,9 @@
 import React from "react";
+import firebaseImg from "@/assets/firebase.png";
+import mongodbImg from "@/assets/mongodb.png";
+import flutterImg from "@/assets/flutter.png";
+import vscodeImg from "@/assets/vscode.png";
+import postmanImg from "@/assets/postman.png";
 
 interface TechLogoProps {
   name: string;
@@ -11,36 +16,46 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
   switch (normalized) {
     case "dart":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <path d="M4.09 3.56L9.67 1.5 18.3 8.35l3.8 9.38-2.6 4.77H13.6L4.09 13V3.56z" fill="#0175C2" />
-          <path d="M13.6 22.5L22.1 17.73 18.3 8.35 13.6 22.5z" fill="#02569B" />
-          <path d="M4.09 3.56L18.3 8.35 9.67 1.5 4.09 3.56z" fill="#29B6F6" />
-          <path d="M4.09 13l9.51 9.5 5.9-4.77-5.9-4.73H4.09z" fill="#01579B" />
-          <path d="M4.09 3.56v9.44l9.51-5.32L4.09 3.56z" fill="#00B0FF" />
-          <path d="M4.09 13l9.51 9.5V13H4.09z" fill="#40C4FF" />
+        <svg viewBox="0 0 256 256" className={className} fill="none">
+          <path d="M48.16 33.37L128 3.5l104.14 83.05 4.36 108.82-35.1 48.63h-73.4L48.16 142.1V33.37z" fill="#0175C2" />
+          <path d="M128 244l99.5-54.8-43.64-106.15L128 244z" fill="#02569B" />
+          <path d="M48.16 33.37l135.7 49.68-55.86-79.55L48.16 33.37z" fill="#29B6F6" />
+          <path d="M48.16 142.1l108.9 101.9 67.58-54.8-67.58-54.27H48.16z" fill="#01579B" />
+          <path d="M48.16 33.37v108.73l108.9-61-108.9-47.73z" fill="#00B0FF" />
+          <path d="M48.16 142.1l108.9 101.9V142.1H48.16z" fill="#40C4FF" />
         </svg>
       );
 
     case "flutter":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <path d="M14.28 2.05L3.5 12.83l3.29 3.29L20.86 2.05h-6.58z" fill="#42A5F5" />
-          <path d="M14.24 10.3l-5.69 5.69 3.29 3.29 5.69-5.69-3.29-3.29z" fill="#0D47A1" />
-          <path d="M11.84 19.28L14.28 21.72h6.58l-5.72-5.73-3.3 3.29z" fill="#42A5F5" />
-          <path d="M14.28 15.99l3.29-3.29-3.29-3.29-3.29 3.29 3.29 3.29z" fill="#01579B" />
-        </svg>
+        <img
+          src={flutterImg}
+          alt="Flutter"
+          className={`${className} scale-110 object-contain select-none pointer-events-none drop-shadow-xs`}
+          draggable={false}
+        />
       );
 
     case "java":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
+        <svg viewBox="0 0 256 348" className={className} fill="none">
+          <defs>
+            <linearGradient id="java-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#5382A1" />
+              <stop offset="100%" stopColor="#1E4D6B" />
+            </linearGradient>
+            <linearGradient id="java-red" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#E76F00" />
+              <stop offset="100%" stopColor="#EA2D2E" />
+            </linearGradient>
+          </defs>
           <path
-            d="M8.7 18.15c0 0-1.04.14-.62.83.5 1 .98.42 2.7.21 1.73-.2 2.6-.83 2.6-.83s-.83.42-2.08.52c-1.46.1-2.6-.73-2.6-.73zm-.42-2.18s-1.14.31-.41 1.04c.83.83 1.66.52 3.85.21 2.08-.31 3.22-1.15 3.22-1.15s-.93.52-2.5.73c-1.76.21-4.16-.83-4.16-.83zm4.58-5.3c.73.83-.2 1.66-.2 1.66s1.66-.83 1.04-1.87c-.62-1.04-2.08-1.56-3.43-3.02 0 0 .31 1.15 2.59 3.23zm3.75 5.52c1.98-.94 1.15-2.08.31-1.98-.31.04-.42.06-.42.06s.21-.31.62-.31c.83 0 1.66.94.1 2.29-1.35 1.15-3.33 1.35-3.33 1.35s1.77-.42 2.72-1.41zM6.62 20.33s-.94.42.42.73c1.66.42 4.68.42 7.7 0 1.25-.2 2.7-.62 2.7-.62s-.94.31-2.29.52c-3.54.52-7.29.31-8.53-.63zm7.08-12.7c.62.73-.2 1.56-.2 1.56s1.56-.73 1.04-1.77c-.52-1.04-1.87-1.46-3.12-2.91 0 0 .31 1.14 2.28 3.12zM5.58 22c2.81.42 6.56.52 10.3 0 1.25-.2 2.29-.52 2.29-.52s-.83.31-2.08.52c-3.64.52-7.8.42-10.51 0z"
-            fill="#EA2D2E"
+            d="M87.7 289.4c0 0-23.3 3.2-13.8 18.6 11.2 22.4 22 9.4 60.5 4.7 38.8-4.5 58.2-18.6 58.2-18.6s-18.6 9.4-46.6 11.7c-32.7 2.3-58.3-16.4-58.3-16.4zm-9.4-49c0 0-25.6 7-9.2 23.3 18.6 18.6 37.3 11.7 86.3 4.7 46.6-7 72.3-25.8 72.3-25.8s-20.9 11.7-56 16.3c-39.4 4.7-93.4-18.5-93.4-18.5zm102.7-119c16.3 18.6-4.5 37.3-4.5 37.3s37.3-18.6 23.3-42c-14-23.3-46.6-35-77-67.6 0 0 7 25.8 58.2 72.3zm84.1 124c44.4-21 25.8-46.6 7-44.4-7 1-9.4 1.3-9.4 1.3s4.7-7 14-7c18.6 0 37.3 21 2.3 51.4-30.3 25.8-74.7 30.3-74.7 30.3s39.7-9.4 60.8-31.6zM41 338.4s-21 9.4 9.4 16.4c37.3 9.4 105.1 9.4 172.9 0 28-4.5 60.7-14 60.7-14s-21 7-51.4 11.7c-79.4 11.7-163.4 7-191.6-14.1zm158.8-285.1s32.7 32.7-30.3 84.1c-51.4 42-23.3 67.8-7 95.8-25.7-28-44.3-53.7-28-79.4 23.3-35 72.3-58.3 65.3-100.5zM17.7 375.8s56 9.4 135.5 0 88.7-21 88.7-21-42 9.4-88.7 11.7c-74.7 4.7-135.5 9.3-135.5 9.3z"
+            fill="url(#java-red)"
           />
           <path
-            d="M14.6 3.12s1.46 1.46-1.35 3.75c-2.29 1.87-1.04 3.02-.31 4.27-1.15-1.25-1.98-2.39-1.25-3.54 1.04-1.56 3.23-2.6 2.91-4.48z"
-            fill="#5382A1"
+            d="M199.8 53.3s32.7 32.7-30.3 84.1c-51.4 42-23.3 67.8-7 95.8-25.7-28-44.3-53.7-28-79.4 23.3-35 72.3-58.3 65.3-100.5z"
+            fill="url(#java-blue)"
           />
         </svg>
       );
@@ -49,23 +64,24 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none">
           <defs>
-            <linearGradient id="kotlin-grad" x1="22.5" y1="1.5" x2="1.5" y2="22.5" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#C711E1" />
-              <stop offset="50%" stopColor="#7F52FF" />
-              <stop offset="100%" stopColor="#E44857" />
+            <linearGradient id="kotlin-grad-vivid" x1="24" y1="0" x2="0" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#E44857" />
+              <stop offset="35%" stopColor="#C711E1" />
+              <stop offset="70%" stopColor="#7F52FF" />
+              <stop offset="100%" stopColor="#0095D5" />
             </linearGradient>
           </defs>
-          <path d="M22.5 1.5H1.5v21h21L12 12l10.5-10.5z" fill="url(#kotlin-grad)" />
+          <path d="M24 0H0v24h24L12 12 24 0z" fill="url(#kotlin-grad-vivid)" />
         </svg>
       );
 
     case "javascript":
     case "js":
       return (
-        <svg viewBox="0 0 24 24" className={className}>
-          <rect width="24" height="24" rx="4" fill="#F7DF1E" />
+        <svg viewBox="0 0 256 256" className={className}>
+          <rect width="256" height="256" rx="40" fill="#F7DF1E" />
           <path
-            d="M6.5 18.2c.7.4 1.6.7 2.6.7 1.4 0 2.3-.7 2.3-1.8v-6.9h-1.8v6.8c0 .7-.4 1-1.1 1-.5 0-1-.2-1.3-.4l-.7.6zm8.2-.1c.9.5 2 .8 3.1.8 1.9 0 3-1 3-2.5 0-1.4-.8-2.2-2.3-2.8l-.8-.3c-.9-.4-1.3-.8-1.3-1.4 0-.7.6-1.2 1.6-1.2.9 0 1.6.3 2.1.6l.6-.7c-.6-.4-1.4-.7-2.6-.7-1.8 0-2.8 1-2.8 2.3 0 1.3.8 2.1 2.2 2.7l.8.3c1 .4 1.4.9 1.4 1.6 0 .8-.7 1.4-1.8 1.4-1.1 0-1.9-.4-2.5-.8l-.5.7z"
+            d="M67.3 216.5c11.2 6.5 24.3 10.5 38.3 10.5 22.8 0 37.5-11.4 37.5-29.3v-110.8h-29.3v109.2c0 11.2-6.5 16-17.6 16-8 0-16-3.2-20.8-6.4l-8.1 10.8zm111.4-1.6c14.6 8.1 32.5 12.1 50.4 12.1 30.9 0 48.8-16.3 48.8-40.7 0-22.8-13-35.8-37.4-45.6l-13-5.2c-14.6-5.8-21.1-13-21.1-22.8 0-11.4 9.8-19.5 26-19.5 14.6 0 26 4.9 34.1 9.8l9.8-11.4c-9.8-6.5-22.8-11.4-42.3-11.4-29.3 0-45.5 16.3-45.5 37.4 0 21.1 13 34.1 35.8 43.9l13 5.2c16.3 6.5 22.8 14.6 22.8 26 0 13-11.4 22.8-29.3 22.8-17.9 0-30.9-6.5-40.7-13l-11.5 12.4z"
             fill="#000000"
           />
         </svg>
@@ -74,10 +90,10 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
     case "typescript":
     case "ts":
       return (
-        <svg viewBox="0 0 24 24" className={className}>
-          <rect width="24" height="24" rx="4" fill="#3178C6" />
+        <svg viewBox="0 0 256 256" className={className}>
+          <rect width="256" height="256" rx="40" fill="#3178C6" />
           <path
-            d="M13.5 11.2h-3v7.3H8.7v-7.3H5.7v-1.6h7.8v1.6zm2.3 7.5c-1 0-1.9-.4-2.4-.9l.9-1.2c.4.4 1 .7 1.6.7.7 0 1.1-.3 1.1-.8 0-.5-.4-.7-1.3-1.1-1.4-.5-2.2-1.1-2.2-2.2 0-1.4 1.1-2.3 2.7-2.3 1 0 1.7.3 2.2.7l-.8 1.2c-.4-.3-.9-.5-1.4-.5-.6 0-1 .3-1 .7 0 .4.3.6 1.2 1 1.5.5 2.3 1.2 2.3 2.3 0 1.5-1.1 2.4-2.9 2.4z"
+            d="M144.5 119.5h-48v117h-28.8v-117h-48v-25.6h124.8v25.6zm36.8 120c-16 0-30.4-6.4-38.4-14.4l14.4-19.2c6.4 6.4 16 11.2 25.6 11.2 11.2 0 17.6-4.8 17.6-12.8 0-8-6.4-11.2-20.8-17.6-22.4-8-35.2-17.6-35.2-35.2 0-22.4 17.6-36.8 43.2-36.8 16 0 27.2 4.8 35.2 11.2l-12.8 19.2c-6.4-4.8-14.4-8-22.4-8-9.6 0-16 4.8-16 11.2 0 6.4 4.8 9.6 19.2 16 24 8 36.8 19.2 36.8 36.8 0 24-17.6 38.4-46.4 38.4z"
             fill="#FFFFFF"
           />
         </svg>
@@ -86,12 +102,12 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
     case "reactnative":
     case "react":
       return (
-        <svg viewBox="-11.5 -10.23174 23 20.46348" className={className}>
-          <circle cx="0" cy="0" r="2.05" fill="#61DAFB" />
-          <g stroke="#61DAFB" strokeWidth="1" fill="none">
-            <ellipse rx="11" ry="4.2" />
-            <ellipse rx="11" ry="4.2" transform="rotate(60)" />
-            <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+        <svg viewBox="-115 -102.3 230 204.6" className={className} fill="none">
+          <circle cx="0" cy="0" r="20.5" fill="#61DAFB" />
+          <g stroke="#61DAFB" strokeWidth="10">
+            <ellipse rx="110" ry="42" />
+            <ellipse rx="110" ry="42" transform="rotate(60)" />
+            <ellipse rx="110" ry="42" transform="rotate(120)" />
           </g>
         </svg>
       );
@@ -99,39 +115,45 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
     case "androidsdk":
     case "android":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="#3DDC84">
-          <path d="M5.5 9.5a1 1 0 011-1h11a1 1 0 011 1V17a1 1 0 01-1 1H6.5a1 1 0 01-1-1V9.5zM7.2 6.4L5.6 3.6a.5.5 0 01.87-.5l1.66 2.9A7.95 7.95 0 0112 5.5c1.33 0 2.56.32 3.65.88l1.66-2.9a.5.5 0 01.87.5l-1.6 2.82A7.8 7.8 0 0119.5 9.5H4.5c0-1.22.37-2.35 1-3.3l1.7.2zm2.3 4.6a1 1 0 100-2 1 1 0 000 2zm5 0a1 1 0 100-2 1 1 0 000 2zM3 10.5a1 1 0 011-1h.5v6.5H4a1 1 0 01-1-1v-4.5zm16.5 0a1 1 0 011-1h.5v6.5H20a1 1 0 01-1-1v-4.5zM8 18.5v2.5a1 1 0 002 0v-2.5H8zm6 0v2.5a1 1 0 002 0v-2.5h-2z" />
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          {/* Antennas */}
+          <path
+            d="M5.4 5.2L3.7 2.3a.6.6 0 011-.6l1.8 3a10.6 10.6 0 015.5-1.5c1.9 0 3.8.5 5.5 1.5l1.8-3a.6.6 0 011 .6l-1.7 2.9A10.8 10.8 0 0122 13H2a10.8 10.8 0 013.4-7.8z"
+            fill="#3DDC84"
+          />
+          {/* Eyes */}
+          <circle cx="7.5" cy="9.5" r="1.3" fill="#FFFFFF" />
+          <circle cx="16.5" cy="9.5" r="1.3" fill="#FFFFFF" />
+          {/* Body */}
+          <path d="M3 15h18v5.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 20.5V15z" fill="#3DDC84" />
         </svg>
       );
 
     case "firebase":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <path
-            d="M4.3 16.4l2.5-14.7a.8.8 0 011.5-.2l3.4 6.4-7.4 8.5z"
-            fill="#FFA000"
-          />
-          <path
-            d="M14.7 9.8l1.7-3.3a.8.8 0 011.4 0l3.9 9.9-7-6.6z"
-            fill="#F57C00"
-          />
-          <path
-            d="M4.3 16.4l8.3 4.7a1.3 1.3 0 001.2 0l7.9-4.7-4.9-12.4a.8.8 0 00-1.4 0l-1.7 3.3-4.8 9.1-4.6-9.1z"
-            fill="#FFCA28"
-          />
-        </svg>
+        <img
+          src={firebaseImg}
+          alt="Firebase"
+          className={`${className} object-contain select-none pointer-events-none drop-shadow-xs`}
+          draggable={false}
+        />
       );
 
     case "nodejs":
     case "node":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
+        <svg viewBox="0 0 256 288" className={className} fill="none">
           <path
-            d="M12 2l9 5.2v10.4l-9 5.2-9-5.2V7.2L12 2z"
+            d="M128 0L249 70v140L128 280 7 210V70L128 0z"
             fill="#339933"
           />
           <path
-            d="M12 4.4L5.3 8.3v7.8L12 20l6.7-3.9V8.3L12 4.4zm3.6 10.5c-.7.5-1.6.8-2.6.8-1.8 0-3-1-3-2.6 0-1.5 1-2.4 2.6-2.8l1.3-.3v-.8c0-.6-.4-1-1.2-1-.7 0-1.3.2-1.8.6l-.6-.8c.7-.5 1.6-.8 2.5-.8 1.5 0 2.4.8 2.4 2v3.7c0 .8.2 1.1.4 1.3v.6c-.3.1-.7.2-1 .2-.6 0-.9-.3-1-.9zm-1.3-1.6c-.9.2-1.3.6-1.3 1.2 0 .6.4 1 1.2 1 .7 0 1.2-.4 1.4-.9v-1.3h-1.3z"
+            d="M128 24.8L227.5 82.2v115L128 254.6 28.5 197.2V82.2L128 24.8z"
+            fill="#026E00"
+            opacity="0.2"
+          />
+          <path
+            d="M165.4 186.2c-8.5 5.3-18.1 8.5-28.8 8.5-20.3 0-33.1-11.7-33.1-29.9 0-17.1 11.7-27.7 29.9-32l14.9-3.2v-9.6c0-6.4-4.3-10.7-13.9-10.7-8.5 0-14.9 2.1-20.3 6.4l-6.4-9.6c8.5-5.3 18.1-8.5 28.8-8.5 17.1 0 27.7 9.6 27.7 23.5v42.7c0 8.5 2.1 12.8 4.3 14.9v6.4c-3.2 1.1-7.5 2.1-11.7 2.1-6.4 0-10.7-3.2-11.7-9.6zm-14.9-18.1c-10.7 2.1-14.9 7.5-14.9 13.9 0 7.5 5.3 11.7 13.9 11.7 8.5 0 13.9-4.3 16-10.7v-14.9h-15z"
             fill="#FFFFFF"
           />
         </svg>
@@ -140,48 +162,47 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
     case "mongodb":
     case "mongo":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <path
-            d="M12 22s-6-3.8-6-10.2C6 6.8 9.5 3.5 12 2c2.5 1.5 6 4.8 6 9.8 0 6.4-6 10.2-6 10.2z"
-            fill="#47A248"
-          />
-          <path
-            d="M12 2c-.1 0-.2.1-.3.1C9.4 3.6 6 6.9 6 11.8 6 18.2 12 22 12 22v-20z"
-            fill="#499D4A"
-          />
-          <path
-            d="M12 22s-.3-.4-.6-.8C10.7 20 10 18.5 10 16.5c0-3 1.4-5.2 2-6.5v12z"
-            fill="#FFFFFF"
-            opacity="0.3"
-          />
-        </svg>
+        <img
+          src={mongodbImg}
+          alt="MongoDB"
+          className={`${className} object-contain select-none pointer-events-none drop-shadow-xs`}
+          draggable={false}
+        />
+      );
+
+    case "postman":
+      return (
+        <img
+          src={postmanImg}
+          alt="Postman"
+          className={`${className} object-contain select-none pointer-events-none drop-shadow-xs`}
+          draggable={false}
+        />
       );
 
     case "restapis":
     case "restapi":
     case "api":
-    case "postman":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <rect width="24" height="24" rx="5" fill="#FF6C37" />
+        <svg viewBox="0 0 256 256" className={className} fill="none">
+          <circle cx="128" cy="128" r="128" fill="#FF6C37" />
           <path
-            d="M6 14.5a2.5 2.5 0 012.5-2.5h7a2.5 2.5 0 012.5 2.5V17a1 1 0 01-1 1H7a1 1 0 01-1-1v-2.5z"
+            d="M185.6 72.5c-3.2-4.3-9.6-5.3-13.9-2.1l-57.6 40.5-19.2-12.8c-4.3-3.2-10.7-2.1-13.9 2.1-3.2 4.3-2.1 10.7 2.1 13.9l25.6 17.1c2.1 1.1 4.3 2.1 6.4 2.1 2.1 0 4.3-.5 6.4-2.1l64-44.8c4.3-3.2 5.3-9.6 2.1-13.9z"
             fill="#FFFFFF"
           />
           <path
-            d="M12 5.5a3.5 3.5 0 00-3.5 3.5v1h7v-1a3.5 3.5 0 00-3.5-3.5zm-1.5 8h3v1.5h-3V13.5z"
+            d="M157.9 133.3l-27.7 40.5c-2.1 3.2-5.3 5.3-9.6 5.3H90.7c-5.3 0-9.6-4.3-9.6-9.6s4.3-9.6 9.6-9.6h25.6l22.4-32c6.4 4.3 12.8 7.5 19.2 5.4z"
             fill="#FFFFFF"
+            opacity="0.9"
           />
-          <circle cx="9" cy="8" r="1" fill="#FF6C37" />
-          <circle cx="15" cy="8" r="1" fill="#FF6C37" />
         </svg>
       );
 
     case "git":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
+        <svg viewBox="0 0 256 256" className={className} fill="none">
           <path
-            d="M21.6 10.9L13.1 2.4a1.8 1.8 0 00-2.5 0L8.4 4.6l3.2 3.2a2.1 2.1 0 012.4 2.4l3.1 3.1a2.1 2.1 0 11-1.3 1.3l-2.9-2.9v4.2a2.1 2.1 0 11-1.8 0v-4.3l-2.6 2.6a1.8 1.8 0 000 2.5l8.5 8.5a1.8 1.8 0 002.5 0l8.1-8.1a1.8 1.8 0 000-2.5z"
+            d="M240 116.3L139.7 16a23.4 23.4 0 00-33.1 0L84.3 38.3l37.3 37.3a27.7 27.7 0 0135.2 35.2l36.3 36.3a27.7 27.7 0 11-16 16l-34.1-34.1v49.1a27.7 27.7 0 11-21.3 0V128a27.7 27.7 0 01-14.9-36.3L69.3 54.4 16 107.7a23.4 23.4 0 000 33.1l100.3 100.3a23.4 23.4 0 0033.1 0l90.6-90.6a23.4 23.4 0 000-34.2z"
             fill="#F05032"
           />
         </svg>
@@ -189,7 +210,7 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
 
     case "github":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="#181717">
+        <svg viewBox="0 0 24 24" className={className} fill="#24292F">
           <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -212,46 +233,35 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
     case "vscode":
     case "visualstudiocode":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <path
-            d="M17.8 2.2L6.9 8.3 3.6 5.8a1 1 0 00-1.4.3L1.1 8a1 1 0 00.3 1.4l3.7 2.6-3.7 2.6a1 1 0 00-.3 1.4l1.1 1.9a1 1 0 001.4.3l3.3-2.5 10.9 6.1a1 1 0 001.5-.9V3.1a1 1 0 00-1.5-.9z"
-            fill="#007ACC"
-          />
-          <path
-            d="M17.8 2.2a1 1 0 00-1 .1L6.9 8.3v7.4l9.9 6a1 1 0 001.5-.9V3.1a1 1 0 00-.5-.9z"
-            fill="#1F8AD2"
-          />
-          <path
-            d="M13.5 12l4.8-3.6V5.4L10.9 10l2.6 2z"
-            fill="#0065A9"
-          />
-          <path
-            d="M13.5 12l-2.6 2 7.4 4.6v-3l-4.8-3.6z"
-            fill="#004E8C"
-          />
-        </svg>
+        <img
+          src={vscodeImg}
+          alt="VS Code"
+          className={`${className} object-contain select-none pointer-events-none drop-shadow-xs`}
+          draggable={false}
+        />
       );
 
     case "androidstudio":
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="none">
-          <circle cx="12" cy="12" r="10.5" fill="#3DDC84" />
+        <svg viewBox="0 0 256 256" className={className} fill="none">
+          <circle cx="128" cy="128" r="128" fill="#3DDC84" />
+          <circle cx="128" cy="128" r="95" fill="#24292E" />
           <path
-            d="M12 5.5a6.5 6.5 0 00-5.7 3.4l2.1 1.2A4.2 4.2 0 0112 7.8c2.3 0 4.2 1.9 4.2 4.2 0 .9-.3 1.8-.8 2.5l2 1.3A6.5 6.5 0 0012 5.5z"
-            fill="#2C3437"
-          />
-          <path
-            d="M12 18.5a6.5 6.5 0 005.7-3.4l-2.1-1.2a4.2 4.2 0 01-3.6 2.3c-2.3 0-4.2-1.9-4.2-4.2 0-.9.3-1.8.8-2.5l-2-1.3A6.5 6.5 0 0012 18.5z"
+            d="M128 62a66 66 0 00-57.6 33.6l21.6 12a42 42 0 0136-21.6c23.2 0 42 19.2 42 42 0 9.6-3.6 18-8.4 25.2l20.4 13.2A66 66 0 00128 62z"
             fill="#4285F4"
           />
-          <circle cx="12" cy="12" r="2.5" fill="#2C3437" />
+          <path
+            d="M128 194a66 66 0 0057.6-33.6l-21.6-12a42 42 0 01-36 21.6c-23.2 0-42-19.2-42-42 0-9.6 3.6-18 8.4-25.2l-20.4-13.2A66 66 0 00128 194z"
+            fill="#34A853"
+          />
+          <circle cx="128" cy="128" r="24" fill="#FFFFFF" />
         </svg>
       );
 
     default:
       return (
-        <svg viewBox="0 0 24 24" className={className} fill="currentColor">
-          <circle cx="12" cy="12" r="9" opacity="0.2" fill="#EC4899" />
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          <circle cx="12" cy="12" r="10" fill="#FCE7F3" />
           <path
             d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
             fill="#EC4899"

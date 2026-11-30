@@ -65,7 +65,7 @@ export const SKILLS = {
   Languages: ["Dart", "Java", "Kotlin", "JavaScript", "TypeScript"],
   Frameworks: ["Flutter", "React Native", "Android SDK"],
   Backend: ["Firebase", "Node.js", "MongoDB", "REST APIs"],
-  Tools: ["Git", "GitHub", "Figma", "VS Code", "Android Studio"],
+  Tools: ["Git", "GitHub", "Figma", "VS Code", "Android Studio", "Postman"],
 };
 
 export const PROCESS = [
