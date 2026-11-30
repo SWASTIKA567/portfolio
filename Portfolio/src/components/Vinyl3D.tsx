@@ -239,52 +239,60 @@ export function Vinyl3D() {
 
         {/* ================= STEREOSCOPIC 3D FLOATING TYPOGRAPHY ================= */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-30 -mt-10 md:mt-0"
+          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-30"
           style={{
             transform: "rotate(-6deg)",
             transformStyle: "preserve-3d",
             willChange: "transform",
           }}
         >
-          {/* "This is" — Depth: translateZ(55px) (Shifted to top-left of Swastika on mobile) */}
+          {/* Central Anchor — Positioned at the exact center of the vinyl disc */}
           <div
-            className="relative -left-11 sm:-left-16 md:left-0 transition-transform duration-200 -mb-2 sm:-mb-6 md:-mb-8"
+            className="relative flex items-center justify-center"
             style={{
-              transform: "translateZ(55px)",
               transformStyle: "preserve-3d",
             }}
           >
-            <h2
-              className="text-neutral-900 leading-none font-this-is drop-shadow-sm text-center"
+            {/* "This is" — Positioned directly above Swastika, proportionally balanced for mobile & desktop */}
+            <div
+              className="absolute bottom-full -mb-3 sm:-mb-5 md:-mb-8 left-1/2 -translate-x-1/2 translate-y-3 sm:translate-y-6 md:translate-y-12 -ml-8 sm:-ml-14 md:-ml-26 transition-transform duration-200"
               style={{
-                fontSize: "clamp(24px, 4.5vw, 48px)",
-                whiteSpace: "nowrap",
-                textShadow: "0 4px 12px rgba(0,0,0,0.06)",
+                transform: "translateZ(55px)",
+                transformStyle: "preserve-3d",
               }}
             >
-              This is
-            </h2>
-          </div>
+              <h2
+                className="text-neutral-900 leading-none font-this-is drop-shadow-sm text-center"
+                style={{
+                  fontSize: "clamp(20px, 4.2vw, 44px)",
+                  whiteSpace: "nowrap",
+                  textShadow: "0 4px 12px rgba(0,0,0,0.06)",
+                }}
+              >
+                This is
+              </h2>
+            </div>
 
-          {/* "Swastika" — Depth: translateZ(95px) for dramatic popout */}
-          <div
-            className="transition-transform duration-200"
-            style={{
-              transform: "translateZ(95px)",
-              transformStyle: "preserve-3d",
-            }}
-          >
-            <h2
-              className="text-neutral-900 leading-none font-signature text-center"
+            {/* "Swastika" — Dead-center on the vinyl disc */}
+            <div
+        className="transition-transform duration-200 flex items-center justify-center -translate-y-2 md:-translate-y-4"
               style={{
-                fontSize: "clamp(110px, 24vw, 260px)",
-                whiteSpace: "nowrap",
-                filter: "drop-shadow(0 14px 20px rgba(212,86,154,0.18))",
-                textShadow: "0 6px 24px rgba(236,72,153,0.15)",
+                transform: "translateZ(95px)",
+                transformStyle: "preserve-3d",
               }}
             >
-              Swastika
-            </h2>
+              <h2
+                className="text-neutral-900 leading-none font-signature text-center"
+                style={{
+                  fontSize: "clamp(90px, 20vw, 240px)",
+                  whiteSpace: "nowrap",
+                  filter: "drop-shadow(0 14px 20px rgba(212,86,154,0.18))",
+                  textShadow: "0 6px 24px rgba(236,72,153,0.15)",
+                }}
+              >
+                Swastika
+              </h2>
+            </div>
           </div>
         </div>
 

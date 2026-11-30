@@ -94,8 +94,8 @@ function Index() {
       <Navbar />
 
       {/* ===================== SLIDE 1 — 3D Hero ===================== */}
-      <section id="home" className="slide pink-bg relative overflow-hidden flex items-center justify-center p-4 md:p-0 md:pl-16">
-        <div className="w-full flex items-center justify-center">
+      <section id="home" className="pink-bg relative min-h-screen w-full overflow-hidden flex items-center justify-center p-4 md:p-0 md:pl-16">
+        <div className="w-full flex items-center justify-center -translate-y-8 sm:-translate-y-10 md:-translate-y-12">
           <Vinyl3D />
         </div>
       </section>
