@@ -246,9 +246,9 @@ export function Vinyl3D() {
             willChange: "transform",
           }}
         >
-          {/* "This is" — Depth: translateZ(55px) */}
+          {/* "This is" — Depth: translateZ(55px) (Shifted to top-left of Swastika on mobile) */}
           <div
-            className="transition-transform duration-200 -mb-3 sm:-mb-6 md:-mb-8"
+            className="relative -left-11 sm:-left-16 md:left-0 transition-transform duration-200 -mb-2 sm:-mb-6 md:-mb-8"
             style={{
               transform: "translateZ(55px)",
               transformStyle: "preserve-3d",
