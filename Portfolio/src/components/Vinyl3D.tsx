@@ -255,7 +255,7 @@ export function Vinyl3D() {
           >
             {/* "This is" — Positioned directly above Swastika, proportionally balanced for mobile & desktop */}
             <div
-              className="absolute bottom-full -mb-3 sm:-mb-5 md:-mb-8 left-1/2 -translate-x-1/2 translate-y-3 sm:translate-y-6 md:translate-y-12 -ml-8 sm:-ml-14 md:-ml-26 transition-transform duration-200"
+              className="absolute bottom-full -mb-3 sm:-mb-5 md:-mb-8 left-1/2 -translate-x-1/2 translate-y-3 sm:translate-y-7 md:translate-y-14 -ml-8 sm:-ml-28 md:-ml-30 transition-transform duration-200"
               style={{
                 transform: "translateZ(55px)",
                 transformStyle: "preserve-3d",
@@ -284,7 +284,7 @@ export function Vinyl3D() {
               <h2
                 className="text-neutral-900 leading-none font-signature text-center"
                 style={{
-                  fontSize: "clamp(90px, 20vw, 240px)",
+                  fontSize: "clamp(90px, 20vw, 270px)",
                   whiteSpace: "nowrap",
                   filter: "drop-shadow(0 14px 20px rgba(212,86,154,0.18))",
                   textShadow: "0 6px 24px rgba(236,72,153,0.15)",
