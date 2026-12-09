@@ -111,11 +111,6 @@ export function Slide6() {
         {/* Section Header */}
         <ScrollReveal animation="3d-rise">
           <div className="text-center mb-12 md:mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 backdrop-blur-xs border border-pink-200/70 shadow-xs mb-3">
-             
-             
-            </div>
-
             <h2 className="script text-6xl md:text-8xl leading-none text-neutral-900 drop-shadow-xs">
               get in touch
             </h2>

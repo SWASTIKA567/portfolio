@@ -258,6 +258,68 @@ export function TechLogo({ name, className = "w-6 h-6" }: TechLogoProps) {
         </svg>
       );
 
+    case "getx":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          <defs>
+            <linearGradient id="getx-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#9C27B0" />
+              <stop offset="100%" stopColor="#5E35B1" />
+            </linearGradient>
+          </defs>
+          <rect width="24" height="24" rx="6" fill="url(#getx-grad)" />
+          <path
+            d="M7.5 7.5L12 12m0 0l4.5 4.5M12 12l4.5-4.5M12 12l-4.5 4.5"
+            stroke="#FFFFFF"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+
+    case "riverpod":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          <defs>
+            <linearGradient id="riverpod-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#027DFD" />
+              <stop offset="100%" stopColor="#00569E" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M12 2L20.5 7v10L12 22l-8.5-5V7L12 2z"
+            fill="url(#riverpod-grad)"
+          />
+          <path
+            d="M7.5 10.5c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0M7.5 14c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0"
+            stroke="#FFFFFF"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "expressjs":
+    case "express":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none">
+          <rect width="24" height="24" rx="5" fill="#18181B" />
+          <text
+            x="12"
+            y="16"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontSize="11.5"
+            fontWeight="700"
+            fontFamily="Inter, system-ui, sans-serif"
+            letterSpacing="-0.5"
+          >
+            ex
+          </text>
+        </svg>
+      );
+
     default:
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none">

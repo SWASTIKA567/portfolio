@@ -1,16 +1,10 @@
-import { useRef, useEffect, useState } from "react";
-import vinyl from "@/assets/pink-vinyl.png";
+import { useEffect, useState } from "react";
 import { ABOUT } from "@/data/portfolio";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { Tilt3D } from "@/components/Tilt3D";
 import { ProjectsScreen } from "@/components/ProjectsScreen";
-import { CharacterViewer3D } from "@/components/CharacterViewer3D";
 
 export function Slide2() {
   const [isProjectsOpen, setIsProjectsOpen] = useState(false);
-  const [isHoveredDesktop, setIsHoveredDesktop] = useState(false);
-  const [isHoveredMobile, setIsHoveredMobile] = useState(false);
-  const bgVinylRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     const handleOpen = () => setIsProjectsOpen(true);
@@ -18,61 +12,38 @@ export function Slide2() {
     return () => window.removeEventListener("open-projects-screen", handleOpen);
   }, []);
 
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!bgVinylRef.current) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 40;
-      const y = (e.clientY / window.innerHeight - 0.5) * 40;
-      bgVinylRef.current.style.transform = `translate(${x}px, ${y}px)`;
-    };
-
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   return (
     <section className="relative min-h-screen overflow-hidden bg-[#fcfbf8] text-neutral-900">
-      <div className="pointer-events-none absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 hidden md:block z-0">
-        <img
-          ref={bgVinylRef}
-          src={vinyl}
-          alt=""
-          aria-hidden="true"
-          className="vinyl-spin h-[200vh] w-[200vh] max-w-none select-none pointer-events-none opacity-85 transition-transform duration-500 ease-out"
-        />
-      </div>
+      {/* Decorative soft pink background blobs on the right */}
+      <div className="pointer-events-none absolute -top-24 right-64 lg:right-80 xl:right-[420px] w-72 h-72 rounded-full bg-pink-200/35 blur-[2px] hidden md:block z-0" />
+      <div className="pointer-events-none absolute -bottom-16 -right-12 w-64 h-64 rounded-full bg-pink-200/30 hidden md:block z-0" />
 
-      <div className="md:hidden flex flex-col items-center pt-12 px-6 pb-12 relative z-10">
-        <div className="mb-6 mt-2">
-          <Tilt3D maxTilt={12} scale={1.02} glare={true}>
-            <div
-              onClick={() => setIsHoveredMobile((prev) => !prev)}
-              onMouseEnter={() => setIsHoveredMobile(true)}
-              onMouseLeave={() => setIsHoveredMobile(false)}
-              className="rotate-[3deg] bg-white p-3.5 pb-11 shadow-2xl shadow-pink-900/20 border border-neutral-100 rounded-xs relative cursor-pointer"
-            >
-              <div
-                className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-24 h-6 bg-white/80 backdrop-blur-xs shadow-xs border border-neutral-200/60 rotate-[-2deg] pointer-events-none"
-                style={{ clipPath: "polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)" }}
-              />
+      <div className="md:hidden flex flex-col items-center pt-14 px-6 pb-16 relative z-10">
+        {/* Right-side portrait composition for mobile */}
+        <div className="relative mb-10 flex items-center justify-center">
+          {/* Small animated decorative circles */}
+          <span className="absolute -top-2 -left-4 w-4 h-4 rounded-full bg-pink-400/70 animate-pulse z-20" />
+          <span className="absolute top-12 -right-3 w-3 h-3 rounded-full bg-pink-300/80 animate-bounce z-20" style={{ animationDuration: "3s" }} />
+          <span className="absolute bottom-4 -left-2 w-2.5 h-2.5 rounded-full bg-pink-500/60 animate-ping z-20" style={{ animationDuration: "2.8s" }} />
+          <span className="absolute -bottom-2 right-6 w-5 h-5 rounded-full bg-pink-300/70 animate-pulse z-20" style={{ animationDelay: "0.7s" }} />
 
-              <div className="w-[260px] h-[330px] bg-gradient-to-b from-[#fff4f8] to-[#ffe5f0] rounded-xs overflow-hidden relative border border-pink-100/70">
-                <CharacterViewer3D isHovered={isHoveredMobile} />
-              </div>
-
-              <div className="font-this-is text-center text-3xl text-neutral-800 mt-2.5 tracking-wide select-none">
-                Swastika
-              </div>
-            </div>
-          </Tilt3D>
+          {/* Soft pink circular backdrop */}
+          <div className="relative w-[270px] h-[270px] rounded-full bg-gradient-to-b from-[#ffe4f0] to-[#ffd2e6] border-4 border-white/80 shadow-xl shadow-pink-900/10 flex items-end justify-center overflow-visible">
+            <img
+              src="/Me.png"
+              alt="Swastika Singh"
+              className="w-[260px] h-[310px] object-contain object-bottom select-none pointer-events-none -mb-1 drop-shadow-md"
+              draggable={false}
+            />
+          </div>
         </div>
 
         <ScrollReveal animation="3d-rise" className="w-full">
           <div className="w-full">
-            <h2 className="script text-6xl md:text-8xl leading-none text-neutral-900 mb-4">
+            <h2 className="script text-8xl md:text-8xl leading-none text-neutral-900 mb-4">
               about me
             </h2>
-            <p className="text-[17px] leading-relaxed text-neutral-700">{ABOUT.intro}</p>
+            <p className="text-[20px] leading-relaxed text-neutral-700">{ABOUT.intro}</p>
 
             <ul className="mt-6 space-y-2.5">
               {ABOUT.education.map((item, idx) => (
@@ -87,55 +58,43 @@ export function Slide2() {
       </div>
 
       <div className="hidden md:block">
-        <div className="absolute top-16 right-16 lg:right-28 xl:right-44 z-20 pointer-events-auto">
-          <Tilt3D
-            maxTilt={16}
-            perspective={1000}
-            scale={1.03}
-            glare={true}
-            glareMaxOpacity={0.25}
-            className="cursor-pointer"
-          >
-            <div
-              onMouseEnter={() => setIsHoveredDesktop(true)}
-              onMouseLeave={() => setIsHoveredDesktop(false)}
-              className="rotate-[6deg] hover:rotate-[2deg] transition-all duration-500 bg-white p-4.5 pb-16 shadow-2xl shadow-pink-900/25 border border-neutral-100 rounded-xs relative"
-              style={{
-                boxShadow:
-                  "0 25px 50px -12px rgba(212,86,154,0.32), 0 12px 24px -8px rgba(0,0,0,0.1)",
-              }}
-            >
-              <div
-                className="absolute -top-3.5 left-1/2 -translate-x-1/2 w-28 h-7 bg-white/80 backdrop-blur-xs shadow-sm border border-neutral-200/60 rotate-[-3deg] pointer-events-none"
-                style={{ clipPath: "polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)" }}
+        {/* Right-side portrait composition — anchored to bottom edge of the slide */}
+        <div className="absolute right-6 lg:right-14 xl:right-24 bottom-0 z-20 flex items-end justify-center pointer-events-none select-none">
+          <div className="relative flex items-end justify-center">
+            {/* Small animated decorative circles */}
+            <span className="absolute top-6 -left-6 w-5 h-5 rounded-full bg-pink-400/70 animate-pulse z-20" />
+            <span className="absolute top-24 -right-4 w-3.5 h-3.5 rounded-full bg-pink-300/80 animate-bounce z-20" style={{ animationDuration: "3.2s" }} />
+            <span className="absolute bottom-24 -left-4 w-3 h-3 rounded-full bg-pink-500/60 animate-ping z-20" style={{ animationDuration: "2.8s" }} />
+            <span className="absolute bottom-10 right-6 w-6 h-6 rounded-full bg-pink-300/70 animate-pulse z-20" style={{ animationDelay: "0.7s" }} />
+            <span className="absolute top-1/2 -right-6 w-2.5 h-2.5 rounded-full bg-pink-400/65 animate-bounce z-20" style={{ animationDuration: "2.6s", animationDelay: "0.4s" }} />
+
+            {/* Soft pink circular backdrop — raised up while keeping portrait anchored at bottom */}
+            <div className="relative w-[420px] h-[420px] lg:w-[500px] lg:h-[500px] xl:w-[560px] xl:h-[560px] rounded-full bg-gradient-to-b from-[#ffe4f0] to-[#ffd2e6] border-4 border-white/85 shadow-2xl shadow-pink-900/10 flex items-end justify-center overflow-visible mb-16 lg:mb-20 xl:mb-24">
+              <img
+                src="/Me.png"
+                alt="Swastika Singh"
+                className="w-[440px] h-[520px] lg:w-[520px] lg:h-[610px] xl:w-[580px] xl:h-[680px] object-contain object-bottom -mb-16 lg:-mb-20 xl:-mb-24 drop-shadow-md"
+                draggable={false}
               />
-
-              <div className="w-[300px] h-[380px] bg-gradient-to-b from-[#fff3f8] to-[#ffe3ef] rounded-xs overflow-hidden relative border border-pink-100/70">
-                <CharacterViewer3D isHovered={isHoveredDesktop} />
-              </div>
-
-              <div className="font-this-is absolute bottom-3.5 left-0 right-0 text-center text-4xl text-neutral-800 tracking-wide select-none">
-                Swastika
-              </div>
             </div>
-          </Tilt3D>
+          </div>
         </div>
 
-        <main className="relative z-10 flex min-h-screen items-center pl-16 md:pl-28 lg:pl-44 pr-8 lg:pr-16">
-          <div className="w-full max-w-2xl py-20">
+        <main className="relative z-10 flex min-h-screen items-center pl-16 md:pl-24 lg:pl-36 pr-8 lg:pr-16">
+          <div className="w-full max-w-md lg:max-w-lg xl:max-w-xl py-20">
             <ScrollReveal animation="3d-rise">
               <section id="about">
-                <h2 className="script text-6xl md:text-8xl leading-none text-neutral-900 mb-6 drop-shadow-xs">
+                <h2 className="script text-6xl md:text-7xl lg:text-8xl leading-none text-neutral-900 mb-6 drop-shadow-xs">
                   about me
                 </h2>
 
-                <p className="text-[19px] leading-relaxed text-neutral-700 font-normal">
+                <p className="text-[18px] lg:text-[20px] leading-relaxed text-neutral-700 font-normal">
                   {ABOUT.intro}
                 </p>
 
-                <ul className="mt-8 space-y-3">
+                <ul className="mt-7 space-y-3">
                   {ABOUT.education.map((item, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-base font-medium text-neutral-800">
+                    <li key={idx} className="flex items-center gap-3 text-base lg:text-[17px] font-medium text-neutral-800">
                       <span className="w-2 h-2 rounded-full bg-pink-500 flex-shrink-0 shadow-xs shadow-pink-500/50" />
                       <span>{item}</span>
                     </li>

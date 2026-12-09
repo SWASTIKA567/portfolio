@@ -62,10 +62,10 @@ export const PROJECTS: Project[] = [
 ];
 
 export const SKILLS = {
-  Languages: ["Dart", "Java", "Kotlin", "JavaScript", "TypeScript"],
-  Frameworks: ["Flutter", "React Native", "Android SDK"],
-  Backend: ["Firebase", "Node.js", "MongoDB", "REST APIs"],
-  Tools: ["Git", "GitHub", "Figma", "VS Code", "Android Studio", "Postman"],
+  Languages: ["Dart", "Java", "JavaScript", "TypeScript"],
+  "Frameworks & State Management": ["Flutter", "Android SDK", "GetX", "Riverpod"],
+  Backend: ["Firebase", "Node.js", "Express.js", "MongoDB", "REST APIs"],
+  Tools: ["Git", "GitHub", "VS Code", "Android Studio", "Postman"],
 };
 
 export const PROCESS = [
@@ -101,7 +101,7 @@ export const ACHIEVEMENTS = [
 
 export const CONTACT = {
   email: "swastikasingh1055@gmail.com",
-  linkedin: "linkedin.com/in/swastika-singh-43b52833a",
+  linkedin: "linkedin.com/in/swastika-singh1055",
   github: "github.com/swastika567",
   closing:
     "Passionate about creating intuitive and impactful mobile applications that solve real-world problems.",

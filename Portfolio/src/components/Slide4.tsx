@@ -10,7 +10,7 @@ export function Slide4() {
       role: "Mobile Application and Web Development",
       company: "Swayamfin Financial Services Pvt. Ltd",
       location: "Delhi, India",
-      duration: "May 2026 - Present",
+      duration: "May 2026 - July 2026",
       points: [
         "Identified, debugged, and resolved critical bugs across web and mobile platforms through systematic testing and root cause analysis",
         "Implemented SEO best practices including meta tags, keyword optimization, and structured data markup to improve search engine rankings",
@@ -34,6 +34,7 @@ export function Slide4() {
       case "languages":
         return <Code className="w-5 h-5 text-pink-600" />;
       case "frameworks":
+      case "frameworks & state management":
         return <Layers className="w-5 h-5 text-pink-600" />;
       case "backend":
         return <Server className="w-5 h-5 text-pink-600" />;
