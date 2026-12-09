@@ -227,7 +227,7 @@ export function CircleShowcaseModal({ isOpen, onClose }: CircleShowcaseModalProp
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16">
                 <div className="lg:col-span-7">
                   <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-neutral-900 leading-[1.04] tracking-[-0.03em]">
-                    Campus utilities should empower student life—not trap them in slow ERP portals.
+                    Campus utilities should empower student life - not trap them in slow ERP portals.
                   </h2>
                 </div>
 

@@ -138,7 +138,7 @@ export function KechiShowcaseModal({ isOpen, onClose }: KechiShowcaseModalProps)
               {/* Two-Column Editorial Copy */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start pt-6 border-t border-white/10">
                 <p className="font-heading text-2xl sm:text-3xl leading-snug tracking-tight text-neutral-100">
-                  Turn your digital posters into premium prints—custom sized, regionally validated, and delivered seamlessly.
+                  Turn your digital posters into premium prints - custom sized, regionally validated, and delivered seamlessly.
                 </p>
                 <div className="space-y-4">
                   <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-light">
@@ -229,7 +229,7 @@ export function KechiShowcaseModal({ isOpen, onClose }: KechiShowcaseModalProps)
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16">
                 <div className="lg:col-span-7">
                   <h2 className="text-4xl sm:text-5xl lg:text-[54px] font-black text-neutral-900 leading-[1.04] tracking-[-0.03em]">
-                    Custom wall art should be effortless—not a maze of desktop forms and print delays.
+                    Custom wall art should be effortless - not a maze of desktop forms and print delays.
                   </h2>
                 </div>
 
