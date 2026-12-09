@@ -16,6 +16,7 @@ import {
   Sparkles,
   ArrowUpRight,
   Calculator,
+  Github,
 } from "lucide-react";
 import { PremiumPhoneFrame } from "@/components/PremiumPhoneFrame";
 
@@ -96,6 +97,16 @@ export function CircleShowcaseModal({ isOpen, onClose }: CircleShowcaseModalProp
               </div>
 
               <div className="flex items-center gap-4">
+                <a
+                  href="https://github.com/SWASTIKA567/circle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider transition-all border border-white/15 cursor-pointer shadow-xs"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>GitHub</span>
+                </a>
+
                 <button
                   onClick={scrollToOpportunity}
                   className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-widest text-neutral-400 hover:text-white transition-colors cursor-pointer"
