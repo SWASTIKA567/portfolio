@@ -282,7 +282,7 @@ export function Slide6() {
                     <div className="mt-2 p-3.5 rounded-2xl bg-pink-50/90 border border-pink-200/80 text-xs text-neutral-700 animate-in fade-in duration-300">
                       <p className="font-semibold text-neutral-900 mb-2 flex items-center gap-1.5">
                         <Check className="w-4 h-4 text-emerald-600" />
-                        Default mail app triggered! Or open directly in Gmail:
+                       
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <a
